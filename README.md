@@ -20,13 +20,17 @@ A keyboard-first Quickshell setup for Hyprland 0.55+ with Lua configuration and 
 
 ## Install and run
 
-From a checkout, run `./install.sh` to copy the shell into `${XDG_CONFIG_HOME:-$HOME/.config}/quickshell`. Use `./install.sh --dry-run` to preview the install or `./install.sh --packages` to install dependencies with Pacman on Arch. If the destination already contains a different Quickshell configuration, `--replace` backs it up and carries over its settings and state.
+On Arch Linux, run `./install.sh` from the checkout as your regular user. It installs packages, reuses `yay` or `paru` when available, and builds `yay` when neither is installed. It uses the AUR helper to install `mpvpaper` for video wallpapers. The installer enables Bluetooth and audio services, and enables NetworkManager when another network manager is inactive.
+
+The installer copies the shell to `${XDG_CONFIG_HOME:-$HOME/.config}/quickshell`, registers its Matugen palette template, and configures Hyprland to start the shell, wallpaper daemon, and clipboard history. A fresh setup gets a starter config and sample shortcuts. Use `--binds` to add those shortcuts to an existing Hyprland config. Use `--replace` to back up a different Quickshell configuration and carry over its settings and state.
+
+Run `./install.sh --dry-run` to preview the setup. Use `--no-packages --no-services` if you manage dependencies and system services yourself, or see `./install.sh --help` for the other opt-outs.
 
 From this folder, run `qs --no-duplicate --path .`. Open the palette from another terminal in the same folder with `qs --path . ipc call launcher toggle`.
 
 The shell creates `config.json` on first launch. It stores local preferences such as Quick Edit folders and editor settings. Git ignores this file along with the shell's cache and state directories.
 
-To use the optional sample keymap, load it after your other Hyprland bindings.
+For a manual setup, load the optional sample keymap after your other Hyprland bindings.
 
 ```lua
 dofile(os.getenv("HOME") .. "/.config/quickshell/hypr/minimal-binds.lua")
